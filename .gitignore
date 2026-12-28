@@ -1,0 +1,5 @@
+.idea/
+user-authentication-backend/target/
+user-authentication-ui/dist/
+user-authentication-ui/node_modules/
+.DS_Store
