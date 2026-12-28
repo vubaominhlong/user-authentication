@@ -62,6 +62,7 @@ export default function HomePage() {
     }
 
     const handlePageChange = (newPage) => {
+        if (newPage < 0 || newPage >= totalPages) return;
         setPage(newPage);
         fetchPosts(newPage, size, activeSearch);
     }
@@ -190,7 +191,7 @@ export default function HomePage() {
                     <button
                         className='btn btn-ghost'
                         onClick={() => handlePageChange(page - 1)}
-                        disabled = {isFirst}>◀️ Prev First</button>
+                        disabled = {isFirst}>◀️ Prev</button>
                     {Array.from({length: Math.min(5, totalPages)}, (_, i) => {
                         const start = Math.max(0, Math.min(page - 2, totalPages - 5))
                         const p = start + i;
@@ -205,11 +206,11 @@ export default function HomePage() {
                     <button
                         className='btn btn-ghost'
                         onClick={() => handlePageChange(page + 1)}
-                        disabled = {isLast}>Next ▶️</button>
+                        disabled = {page >= totalPages - 1}>Next ▶️</button>
                     <button
                         className='btn btn-ghost'
                         onClick={() => handlePageChange(totalPages - 1)}
-                        disabled = {isLast}>Last ⏩️</button>
+                        disabled = {page >= totalPages - 1}>Last ⏩️</button>
                 </div>
             )}
 

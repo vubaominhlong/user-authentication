@@ -3,6 +3,7 @@ set -euo pipefail
 
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKEND_DIR="$ROOT_DIR/user-authentication-backend"
 BACKEND_PORT="${BACKEND_PORT:-8080}"
 FRONTEND_PORT="${FRONTEND_PORT:-3000}"
 SEED_TOTAL_USERS="${SEED_TOTAL_USERS:-1000}"
@@ -115,10 +116,10 @@ resolve_ports() {
 build_backend_jar() {
   echo "[INFO] Building backend JAR with Maven ..."
   if command -v mvn >/dev/null 2>&1; then
-      mvn -q -DskipTests package -f "$ROOT_DIR/pom.xml"
+      mvn -q -DskipTests package -f "$BACKEND_DIR/pom.xml"
   else
-      chmod +x "$ROOT_DIR/mvnw"
-      "$ROOT_DIR/mvnw" -q -DskipTests package -f "$ROOT_DIR/pom.xml"
+      chmod +x "$BACKEND_DIR/mvnw"
+      "$BACKEND_DIR/mvnw" -q -DskipTests package -f "$BACKEND_DIR/pom.xml"
   fi
 }
 
